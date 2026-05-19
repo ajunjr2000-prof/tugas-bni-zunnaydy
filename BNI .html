@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir BNI Securities</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            background-color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .page {
+            width: 210mm; /* A4 width */
+            background-color: #fff;
+            padding: 10mm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            color: #000;
+            line-height: 1.2;
+        }
+
+        /* Colors */
+        .text-orange { color: #f26522; }
+        .text-teal { color: #006660; }
+        .bg-orange { background-color: #f26522; color: #fff; }
+        .bg-teal { background-color: #006660; color: #fff; }
+
+        /* Header Elements */
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .logo-box {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: bold;
+            font-family: 'Arial Black', Impact, sans-serif;
+            letter-spacing: -1px;
+        }
+        .logo-icon {
+            color: #f26522;
+            margin-right: 4px;
+        }
+        .logo-text { color: #006660; }
+        .logo-sec { font-size: 14px; font-weight: normal; color: #f26522; margin-left: 5px; font-family: Arial, sans-serif; letter-spacing: normal;}
+        
+        .main-title {
+            flex-grow: 1;
+            text-align: center;
+            padding: 6px 10px;
+            margin: 0 15px;
+            font-size: 11px;
+        }
+        .main-title strong { display: block; font-size: 12px; }
+
+        /* Client Code Section */
+        .sub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 10px;
+        }
+        .client-code-box {
+            border: 2px solid #f26522;
+            width: 140px;
+            height: 30px;
+        }
+
+        /* Checkboxes & Input Grids */
+        .cb {
+            width: 12px;
+            height: 12px;
+            border: 1px solid #000;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 3px;
+        }
+        .cb-label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        .box-grid {
+            display: inline-flex;
+            border: 1px solid #000;
+            height: 16px;
+            vertical-align: middle;
+        }
+        .box-cell {
+            width: 12px;
+            border-right: 1px solid #000;
+        }
+        .box-cell:last-child { border-right: none; }
+        
+        .dotted-line {
+            flex-grow: 1;
+            border-bottom: 1px dotted #000;
+            min-width: 50px;
+            margin: 0 5px;
+            position: relative;
+            top: -3px;
+        }
+
+        /* Section Banners */
+        .section-banner {
+            display: flex;
+            align-items: stretch;
+            margin: 10px 0 5px 0;
+            border-bottom: 2px solid #006660;
+            font-size: 11px;
+        }
+        .section-letter {
+            border: 1px solid #f26522;
+            color: #f26522;
+            font-weight: bold;
+            padding: 2px 8px;
+            background: #fff;
+            margin: 2px 5px 2px 2px;
+        }
+        .section-title {
+            flex-grow: 1;
+            padding: 4px 5px;
+            font-weight: bold;
+        }
+
+        /* Form Layout */
+        .form-row {
+            display: flex;
+            margin-bottom: 4px;
+        }
+        .col-left {
+            width: 50%;
+            padding-right: 10px;
+            border-right: 1px solid transparent; /* Visual separator if needed */
+        }
+        .col-right {
+            width: 50%;
+            padding-left: 10px;
+        }
+        .field-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 4px;
+        }
+        .field-label {
+            width: 140px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        .field-label i {
+            display: block;
+            font-weight: normal;
+            font-style: italic;
+            font-size: 9px;
+            color: #333;
+        }
+        .colon { margin-right: 5px; }
+        .field-content {
+            flex-grow: 1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Specific aligners */
+        .mt-5 { margin-top: 5px; }
+        .mb-5 { margin-bottom: 5px; }
+        .flex-center { display: flex; align-items: center; }
+
+        /* Signature Box */
+        .signature-area {
+            float: right;
+            border: 2px solid #f26522;
+            width: 250px;
+            height: 100px;
+            margin-top: 15px;
+            text-align: center;
+            padding-top: 5px;
+        }
+        
+        .footer {
+            clear: both;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            font-style: italic;
+        }
+
+        /* Small Text */
+        .small-txt { font-size: 8px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    
+    <div class="header-container">
+        <div class="logo-box">
+            <span class="logo-icon">&#x25D6;&#x25D7;</span>
+            <span class="logo-text">BNI</span>
+        </div>
+        <div class="main-title bg-orange">
+            <strong>FORMULIR APLIKASI PEMBUKAAN REKENING INVESTOR (PERORANGAN)</strong>
+            <i>INDIVIDUAL INVESTOR ACCOUNT OPENING APPLICATION FORM</i>
+        </div>
+        <div class="logo-box">
+            <span class="logo-icon">&#x25D6;&#x25D7;</span>
+            <span class="logo-text">BNI</span>
+            <span class="logo-sec">Securities</span>
+        </div>
+    </div>
+
+    <div class="sub-header">
+        <div>
+            <strong>Mohon diisi dengan huruf cetak dan beri tanda &radic; pada kotak pilihan</strong><br>
+            <i>Please fill in with block letters and mark &radic; in the box</i>
+        </div>
+        <div style="text-align: right;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="text-align: right;">
+                    <strong style="font-size: 14px;">Kode Nasabah</strong><br>
+                    <i>Client Code</i>
+                </div>
+                <div class="client-code-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <div style="border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; padding: 5px 0; margin-bottom: 5px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 25%;">
+                    <div class="cb-label"><div class="cb"></div> CIF Baru / <i>New CIF</i></div>
+                </td>
+                <td style="width: 25%;">
+                    <div class="cb-label"><div class="cb"></div> CIF Lama / <i>Existing CIF</i></div>
+                </td>
+                <td colspan="2" style="font-size: 9px;"><u>No Rekening di BNI / <i>BNI Account Number</i> *)</u></td>
+                <td rowspan="4" style="width: 20%; vertical-align: top; text-align: right;">
+                    Daftar Internet Banking?<br><i>Sign Up for Internet Banking?</i><br>
+                    <div style="display: flex; justify-content: flex-end; margin-top: 4px;">
+                        <div class="cb-label"><div class="cb"></div> Ya/<i>Yes</i></div>
+                        <div class="cb-label" style="margin-right:0;"><div class="cb"></div> Tidak/<i>No</i></div>
+                    </div>
+                    <div class="small-txt" style="margin-top:15px;">*) diisi oleh petugas<br>Filled by the officer</div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding-top: 5px;">
+                    <div style="display:inline-block; width: 60px;">No CIF *)<br><i>CIF Number</i></div>
+                    <div class="box-grid">
+                        <div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div>
+                    </div>
+                </td>
+                <td colspan="2" style="padding-top: 5px;">
+                    <div style="display:inline-block; width: 60px;">Baru /<br><i>New</i></div>
+                    <div class="box-grid">
+                        <div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding-top: 5px;">
+                    <div style="display:inline-block; width: 60px;">No SID *)<br><i>SID Number</i></div>
+                    <div class="box-grid">
+                        <div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div>
+                    </div>
+                </td>
+                <td colspan="2" style="padding-top: 5px;">
+                    <div style="display:inline-block; width: 60px;">Rek. Yang ada<br><i>Existing Acct</i></div>
+                    <div class="box-grid">
+                        <div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="padding-top: 5px;">
+                    <div style="display:inline-block; width: 120px;">No Sub Rekening Efek *)<br><i>Securities Account Number</i></div>
+                    <div class="box-grid">
+                        <div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section-banner bg-teal">
+        <div class="section-letter">A</div>
+        <div class="section-title">DATA PEMOHON / APPLICANT DATA</div>
+    </div>
+
+    <div class="form-row">
+        <div class="col-left">
+            <div class="field-group">
+                <div class="field-label">Nama Depan<i>First Name</i></div><span class="colon">:</span><div class="dotted-line"></div>
+            </div>
+            <div class="field-group">
+                <div class="field-label">Nama Belakang<i>Last Name</i></div><span class="colon">:</span><div class="dotted-line"></div>
+            </div>
+            <div class="mb-5"><strong>(Isi Nama sesuai Kartu Identitas / <i>Fill Name as stated in the ID</i>)</strong></div>
+            <div class="field-group">
+                <div class="field-label">Nama Alias (jika ada)<i>Alias Name (if any)</i></div><span class="colon">:</span><div class="dotted-line"></div>
+            </div>
+            
+            <div class="field-group">
+                <div class="field-label">Jenis Kelamin<i>Sex</i></div><span class="colon">:</span>
+                <div class="field-content">
+                    <div class="cb-label"><div class="cb"></div> Laki-Laki / <i>Male</i></div>
+                    <div class="cb-label"><div class="cb"></div> Perempuan / <i>Female</i></div>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Status Pernikahan<i>Marital Status</i></div><span class="colon">:</span>
+                <div class="field-content">
+                    <div class="cb-label"><div class="cb"></div> Menikah<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Married</i></div>
+                    <div class="cb-label"><div class="cb"></div> Lajang<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Single</i></div>
+                    <div class="cb-label"><div class="cb"></div> Janda/Duda<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Widow/Widower</i></div>
+                </div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">Tempat/Tanggal Lahir<i>Place/Date of Birth</i></div><span class="colon">:</span>
+                <div class="field-content">
+                    <div class="dotted-line" style="min-width: 60px; margin-right: 10px;"></div>
+                    tgl <div class="box-grid" style="margin: 0 5px;"><div class="box-cell"></div><div class="box-cell"></div></div>
+                    bln <div class="box-grid" style="margin: 0 5px;"><div class="box-cell"></div><div class="box-cell"></div></div>
+                    thn <div class="box-grid" style="margin-left: 5px;"><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div></div>
+                </div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">Nama Gadis Ibu Kandung<i>Mother's Maiden Name</i></div><span class="colon">:</span><div class="dotted-line"></div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">Tanda pengenal<i>Identity</i></div><span class="colon">:</span>
+                <div class="field-content" style="flex-direction: column; align-items: flex-start;">
+                    <div>
+                        <div class="cb-label" style="width: 90px;"><div class="cb"></div> KTP<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ID Card</i></div>
+                        <div class="cb-label"><div class="cb"></div> Paspor<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Passport</i></div>
+                    </div>
+                    <div class="mt-5">
+                        <div class="cb-label"><div class="cb"></div> KITAS/KITAP<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Temporary Residence Visa</i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">No:<br><i>ID Number</i></div>
+                <div class="field-content">
+                    <div class="box-grid">
+                        <div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">Berlaku s/d<i>Expiry Date</i></div><span class="colon">:</span>
+                <div class="field-content">
+                    <div style="width: 100%;">
+                        tgl <div class="box-grid" style="margin: 0 5px;"><div class="box-cell"></div><div class="box-cell"></div></div>
+                        bln <div class="box-grid" style="margin: 0 5px;"><div class="box-cell"></div><div class="box-cell"></div></div>
+                        thn <div class="box-grid" style="margin-left: 5px;"><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div></div>
+                    </div>
+                    <div style="border: 1px solid #000; padding: 2px 5px; margin-top: 4px;">
+                        Seumur Hidup / <i>Valid for life</i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">Tempat Diterbitkan<i>Place of Issuance</i></div><span class="colon">:</span><div class="dotted-line"></div>
+            </div>
+
+            <div class="field-group">
+                <div class="field-label">Tanggal Diterbitkan<i>Date of Issuance</i></div><span class="colon">:</span>
+                <div class="field-content">
+                    tgl <div class="box-grid" style="margin: 0 5px;"><div class="box-cell"></div><div class="box-cell"></div></div>
+                    bln <div class="box-grid" style="margin: 0 5px;"><div class="box-cell"></div><div class="box-cell"></div></div>
+                    thn <div class="box-grid" style="margin-left: 5px;"><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div><div class="box-cell"></div></div>
+                </div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">Kewarganegaraan<i>Nationality</i></div><span class="colon">:</span>
+                <div class="field-content">
+                    <div style="width: 100%; margin-bottom: 2px;"><div class="cb-label"><div class="cb"></div> WNI <span class="small-txt" style="margin-left: 30px;">*) dilampirkan Paspor & KITAS / Passport & KITAS attached</span></div></div>
+                    <div class="flex-center" style="width: 100%;">
+                        <div class="cb-label" style="margin-right: 5px;"><div class="cb"></div> WNA *), Negara Asal :</div>
+                        <div class="dotted-line"></div>
+                    </div>
+                    <div style="width: 100%; text-align: center;"><i>Native Country</i></div>
+                </div>
+            </div>
+
+            <div class="field-group mt-5">
+                <div class="field-label">Agama<i>Religion</i></div><span class="colon">:</span>
+                <div class="field-content">
+                    <div style="width: 32%;"><div class="cb-label"><div class="cb"></div> Islam<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Moslem</i></div></div>
+                    <div style="width: 32%;"><div class="cb-label"><div class="cb"></div> Kristen<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Christian</i></div></div>
+                    <div style="width: 32%;"><div class="cb-label"><div class="cb"></div> Katolik<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Catholic</i></div></div>
+                    <div style="width: 32%;"><div class="cb-label"><div class="cb"></div> Buddha<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Buddhist</i></div></div>
+                    <div style="width: 32%;"><div class="cb-label"><div class="cb"></div> Hindu<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hindu</i></div></div>
+                    <div style="width: 32%;"><div class="cb-label"><div class="cb"></div> Kong Hu Cu<br><i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Kong Hu Cu</i></div></div>
+                    <div class="flex-center" style="width: 100%; margin-top: 5px;">
